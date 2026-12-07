@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shellter 3D Builder ⇄ Shopify: Integration Handover</title>
+<style>
+:root{--ink:#1c2128;--mute:#5b6470;--line:#dde2e8;--bg:#fff;--soft:#f5f7fa;--accent:#0b5fff;--code:#eef1f5;--warn:#fff7e0;--warnline:#f0c24b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav.toc{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:32px 20px 32px 24px;border-right:1px solid var(--line);font-size:14px}
+nav.toc b{display:block;margin-bottom:12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+nav.toc a{display:block;color:var(--mute);text-decoration:none;padding:4px 0;line-height:1.35}
+nav.toc a.l2{margin-top:8px;color:var(--ink);font-weight:600}
+nav.toc a.l3{padding-left:14px}
+nav.toc a:hover{color:var(--accent)}
+main{padding:40px 48px 96px;min-width:0;max-width:960px}
+h1{font-size:30px;line-height:1.25;margin:0 0 16px}
+h2{font-size:23px;margin:48px 0 12px;padding-top:24px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:32px 0 8px}
+h1 + p,h1 ~ p:first-of-type{margin-top:0}
+.anchor{margin-left:-1.1em;padding-right:.3em;color:var(--line);text-decoration:none;opacity:0;font-weight:400}
+h2:hover .anchor,h3:hover .anchor{opacity:1;color:var(--accent)}
+p,li{max-width:78ch}
+a{color:var(--accent)}
+hr{display:none}
+code{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.12em .4em;border-radius:4px}
+pre{background:#12161c;color:#e6eaf0;padding:16px 18px;border-radius:8px;overflow:auto;line-height:1.5}
+pre code{background:none;padding:0;color:inherit;font-size:13px}
+blockquote{margin:16px 0;padding:12px 16px;background:var(--warn);border-left:4px solid var(--warnline);border-radius:0 6px 6px 0}
+blockquote p{margin:0}
+.table-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td code{white-space:nowrap}
+ul,ol{padding-left:1.4em}
+li{margin:4px 0}
+@media (max-width:900px){.layout{display:block}nav.toc{display:none}main{padding:24px 18px 64px}}
+@media print{nav.toc{display:none}.layout{display:block}main{padding:0;max-width:none}pre{white-space:pre-wrap}h2{break-after:avoid}.table-wrap{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Contents"><b>Contents</b>
+<a class="l2" href="#1-what-we-need-from-you-summary">1. What we need from you (summary)</a>
+<a class="l2" href="#2-how-the-pieces-fit">2. How the pieces fit</a>
+<a class="l2" href="#3-setup-you-must-do">3. Setup you must do</a>
+<a class="l2" href="#4-messages-contract-v1">4. Messages (contract v1)</a>
+<a class="l3" href="#4-1-builder-page">4.1 Builder → Page</a>
+<a class="l3" href="#4-2-page-builder">4.2 Page → Builder</a>
+<a class="l3" href="#4-3-shellter-init-fields">4.3 shellter:init fields</a>
+<a class="l3" href="#4-4-shellter-add-to-cart-payload">4.4 shellter:add-to-cart payload</a>
+<a class="l2" href="#5-how-shopify-turns-your-message-into-a-cart-line">5. How Shopify turns your message into a cart line</a>
+<a class="l2" href="#6-price-consistency-the-1-thing-that-will-break">6. Price consistency (the #1 thing that will break)</a>
+<a class="l2" href="#7-testing">7. Testing</a>
+<a class="l3" href="#7-1-local-without-shopify">7.1 Local, without Shopify</a>
+<a class="l3" href="#7-2-on-the-shopify-dev-theme-full-end-to-end">7.2 On the Shopify dev theme (full end-to-end)</a>
+<a class="l3" href="#7-3-acceptance-checklist">7.3 Acceptance checklist</a>
+<a class="l2" href="#8-troubleshooting">8. Troubleshooting</a>
+<a class="l2" href="#9-open-questions-need-an-answer-from-the-project-owner-builder-team">9. Open questions (need an answer from the project owner / builder team)</a>
+</nav>
+<main>
+<h1 id="shellter-3d-builder-shopify-integration-handover"><a class="anchor" href="#shellter-3d-builder-shopify-integration-handover" aria-hidden="true">#</a>Shellter 3D Builder ⇄ Shopify: Integration Handover</h1>
+<p><strong>For:</strong> the 3D builder team (builder at <code>https://app.w3d.cn/3d-truck-cap-configurator/v1/index.html</code>)<br><strong>Date:</strong> 2026-12-07 · <strong>Contract version:</strong> v1 · <strong>Store:</strong> <code>fn1vxs-ur.myshopify.com</code><br><strong>Companion file:</strong> <a href="../atc.js"><code>atc.js</code></a> (reference implementation of the builder side, copy it into the builder)</p>
+<blockquote>
+<p><code>atc.js</code> alone is not enough. It is the <em>code</em>; this document explains the <em>why</em>, the rules the<br>Shopify side enforces, what the builder must change, and how to test it.</p>
+</blockquote>
+<hr>
+<h2 id="1-what-we-need-from-you-summary"><a class="anchor" href="#1-what-we-need-from-you-summary" aria-hidden="true">#</a>1. What we need from you (summary)</h2>
+<p>The builder must, in this order:</p>
+<ol>
+<li><strong>Tell the page it is ready</strong> and <strong>receive which truck / bed / package the customer already chose</strong> on the product page, then preselect them.</li>
+<li>When the customer clicks <strong>&quot;Add to cart&quot;</strong> inside the builder, send the page <strong>the total price in cents + a readable list of the choices</strong>.</li>
+<li>Show a <strong>busy state</strong> while waiting, and show the <strong>error text</strong> if the page rejects the request.</li>
+</ol>
+<p>You do <strong>not</strong> send a Shopify variant id, a product id, or open the cart yourself. The page does all of that.</p>
+<p>What changes in the builder UI:</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Item</th>
+<th>What to do</th>
+</tr>
+</thead><tbody><tr>
+<td>New button</td>
+<td>&quot;Add to cart&quot; (final step). Calls <code>addToCart(...)</code> from <code>atc.js</code></td>
+</tr>
+<tr>
+<td>Vehicle/bed/package</td>
+<td>Preselect from <code>shellter:init</code>; do not rely on URL query params (see §4)</td>
+</tr>
+<tr>
+<td>Busy state</td>
+<td>Disable the button + spinner between sending and the page&#39;s reply</td>
+</tr>
+<tr>
+<td>Error banner</td>
+<td>Show <code>message</code> from <code>shellter:error</code> as plain text</td>
+</tr>
+<tr>
+<td>Price list</td>
+<td>Must stay <strong>identical</strong> to Shopify&#39;s (see §6, the most common failure)</td>
+</tr>
+</tbody></table></div>
+<p>The builder currently has no <code>postMessage</code> code at all (v1 bundle <code>index-DExh2Fv2.js</code> contains no <code>parent.postMessage</code> and no <code>message</code> listener), so nothing is sent to the page today.</p>
+<hr>
+<h2 id="2-how-the-pieces-fit"><a class="anchor" href="#2-how-the-pieces-fit" aria-hidden="true">#</a>2. How the pieces fit</h2>
+<pre><code> Customer on Shopify product page (PDP)
+   │ picks truck + bed + package, clicks "Build in 3D"
+   ▼
+ PDP opens a &lt;dialog&gt; containing &lt;iframe src=builder_url?configurator=..&amp;package=..&amp;variant=..&gt;
+   │
+   │  Builder → Page   shellter:ready
+   │  Page    → Builder shellter:init          { configuratorId, package, variantId, sku, currency }
+   │            (customer configures in the builder)
+   │  Builder → Page   shellter:add-to-cart    { configuratorId, totalCents, properties }
+   │  Page: validates, finds the variant priced exactly totalCents, POST /cart/add.js
+   │  Page    → Builder shellter:added  | shellter:error { message }
+   ▼
+ On success the PAGE closes the dialog and redirects to /cart. The builder does nothing more.</code></pre>
+<p>The builder runs inside an <code>&lt;iframe&gt;</code> with <code>sandbox=&quot;allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock&quot;</code>. The builder must therefore be served over HTTPS and must <strong>not</strong> send <code>X-Frame-Options: DENY/SAMEORIGIN</code> or a <code>frame-ancestors</code> CSP that excludes the store origin(s) listed in §3.</p>
+<hr>
+<h2 id="3-setup-you-must-do"><a class="anchor" href="#3-setup-you-must-do" aria-hidden="true">#</a>3. Setup you must do</h2>
+<ol>
+<li><strong>Copy <code>atc.js</code> into the builder</strong> and load it once after the app mounts.</li>
+<li><strong>Fill <code>ALLOWED_PARENTS</code></strong> in <code>atc.js</code> with the exact storefront origins (scheme + host, no path, no trailing slash):<ul>
+<li><code>https://fn1vxs-ur.myshopify.com</code> (already set)</li>
+<li>the production custom domain, when known (<code>https://www.&lt;domain&gt;.com</code>). <strong>Ask the store owner; until it is added, the builder will silently ignore the real storefront.</strong></li>
+</ul>
+</li>
+<li><strong>Implement the three placeholder functions</strong> at the top of <code>atc.js</code> (<code>onShellterInit</code>, <code>setBusy</code>, <code>showError</code>). Everything else works as-is.</li>
+<li><strong>Wire the builder&#39;s final &quot;Add to cart&quot; button</strong> to <code>addToCart({ totalCents, lines, config })</code>.</li>
+<li>Make the builder&#39;s own <code>frame-ancestors</code> / framing policy allow the origins in step 2.</li>
+</ol>
+<hr>
+<h2 id="4-messages-contract-v1"><a class="anchor" href="#4-messages-contract-v1" aria-hidden="true">#</a>4. Messages (contract v1)</h2>
+<p>All messages are plain objects with a string <code>type</code>. The page ignores messages whose <code>event.origin</code> is not the builder&#39;s own origin or whose <code>event.source</code> is not the iframe window. <code>atc.js</code> applies the mirror-image checks (origin in <code>ALLOWED_PARENTS</code>, <code>source === window.parent</code>). Always pass an <strong>explicit targetOrigin</strong>, never <code>&#39;*&#39;</code>.</p>
+<h3 id="4-1-builder-page"><a class="anchor" href="#4-1-builder-page" aria-hidden="true">#</a>4.1 Builder → Page</h3>
+<div class="table-wrap"><table><thead><tr>
+<th><code>type</code></th>
+<th>Payload</th>
+<th>When</th>
+</tr>
+</thead><tbody><tr>
+<td><code>shellter:ready</code></td>
+<td>none</td>
+<td>Once the builder has mounted. The page answers with <code>init</code>. (The page also sends <code>init</code> on iframe <code>load</code>.)</td>
+</tr>
+<tr>
+<td><code>shellter:add-to-cart</code></td>
+<td><code>{ configuratorId, totalCents, properties }</code></td>
+<td>Customer clicked &quot;Add to cart&quot;</td>
+</tr>
+<tr>
+<td><code>shellter:close</code></td>
+<td>none</td>
+<td>Optional, customer closed the builder (e.g. a close button inside the builder)</td>
+</tr>
+</tbody></table></div>
+<h3 id="4-2-page-builder"><a class="anchor" href="#4-2-page-builder" aria-hidden="true">#</a>4.2 Page → Builder</h3>
+<div class="table-wrap"><table><thead><tr>
+<th><code>type</code></th>
+<th>Payload</th>
+<th>Builder must</th>
+</tr>
+</thead><tbody><tr>
+<td><code>shellter:init</code></td>
+<td><code>{ configuratorId, package, variantId, sku, currency }</code></td>
+<td>Preselect truck + bed + package. <strong>May arrive more than once</strong>, so it must be safe to run repeatedly</td>
+</tr>
+<tr>
+<td><code>shellter:added</code></td>
+<td><code>{ cart }</code></td>
+<td><code>setBusy(false)</code>. Nothing else: the page closes the dialog and goes to <code>/cart</code></td>
+</tr>
+<tr>
+<td><code>shellter:error</code></td>
+<td><code>{ message }</code></td>
+<td><code>setBusy(false)</code> and show <code>message</code> as plain text</td>
+</tr>
+</tbody></table></div>
+<h3 id="4-3-shellter-init-fields"><a class="anchor" href="#4-3-shellter-init-fields" aria-hidden="true">#</a>4.3 <code>shellter:init</code> fields</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Field</th>
+<th>Example</th>
+<th>Notes</th>
+</tr>
+</thead><tbody><tr>
+<td><code>configuratorId</code></td>
+<td><code>ford-f150-5-5</code></td>
+<td>Truck + bed length. Same value as the builder&#39;s own <code>bedLengthKey</code>. Allowed values below</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td><code>&#39;pro&#39;</code> or <code>&#39;plus&#39;</code></td>
+<td>Package picked on the page</td>
+</tr>
+<tr>
+<td><code>variantId</code></td>
+<td>(number)</td>
+<td>Variant of the PDP product. <strong>Informational. Do not send it back.</strong></td>
+</tr>
+<tr>
+<td><code>sku</code></td>
+<td><code>PRO-F55</code></td>
+<td>Informational</td>
+</tr>
+<tr>
+<td><code>currency</code></td>
+<td><code>USD</code></td>
+<td>Informational</td>
+</tr>
+</tbody></table></div>
+<p>Allowed <code>configuratorId</code> values:</p>
+<pre><code>ford-f150-5-5      ford-f150-6-5
+chevy-silverado-5-8   chevy-silverado-6-5
+ram-1500-5-7       ram-1500-6-4
+toyota-tacoma-5    toyota-tacoma-6</code></pre>
+<blockquote>
+<p><strong>Chevrolet Silverado 1500:</strong> the customer&#39;s product sheet includes it (5.8 ft and 6.5 ft beds), but the builder v1 does not support it yet. Please add it (the Shopify price table for Chevy already exists, see §5 and §6).</p>
+</blockquote>
+<p>The iframe URL also carries <code>?configurator=…&amp;package=…&amp;variant=…</code> for convenience, but the builder&#39;s own entry point is <code>?config=&lt;JSON&gt;</code>. <strong>Treat <code>shellter:init</code> as the source of truth</strong> and ignore those query params.</p>
+<h3 id="4-4-shellter-add-to-cart-payload"><a class="anchor" href="#4-4-shellter-add-to-cart-payload" aria-hidden="true">#</a>4.4 <code>shellter:add-to-cart</code> payload</h3>
+<pre><code>{
+  type: 'shellter:add-to-cart',
+  configuratorId: 'ford-f150-5-5',   // string, from the last init
+  totalCents: 626500,                 // INTEGER cents, exactly the total the customer sees
+  properties: {                       // all values are STRINGS
+    'Glass': 'Front + rear glass (+ $450.00)',
+    'Lock': 'Electronic T-lock (+ $325.00)',
+    '_config': '{"glass":"front-rear", ...}'
+  }
+}</code></pre>
+<p><code>atc.js</code> builds this for you from a <code>selection</code> object:</p>
+<pre><code>addToCart({
+  totalCents: 626500,
+  lines: [                                   // one entry per choice, in display order
+    { label: 'Glass', value: 'Front + rear glass', priceCents: 45000 },   // priceCents 0 = no surcharge
+    { label: 'Lock',  value: 'Electronic T-lock',  priceCents: 32500 },
+  ],
+  config: { /* raw JSON-serializable configuration */ },
+});</code></pre>
+<p>Rules enforced by the page (a violation returns <code>shellter:error: Invalid items</code> and adds nothing):</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Rule</th>
+<th>Limit</th>
+</tr>
+</thead><tbody><tr>
+<td><code>configuratorId</code></td>
+<td>string</td>
+</tr>
+<tr>
+<td><code>totalCents</code></td>
+<td>positive integer</td>
+</tr>
+<tr>
+<td><code>properties</code></td>
+<td>plain object (not array)</td>
+</tr>
+<tr>
+<td>Number of keys</td>
+<td>≤ 20 (<code>atc.js</code> caps your lines at 17 and adds <code>_config</code>; the page adds <code>_total_cents</code> and <code>_config_id</code>)</td>
+</tr>
+<tr>
+<td>Key length</td>
+<td>≤ 100 chars</td>
+</tr>
+<tr>
+<td>Value</td>
+<td>string, ≤ 255 chars (<code>atc.js</code> truncates)</td>
+</tr>
+</tbody></table></div>
+<p>Notes on <code>properties</code>:</p>
+<ul>
+<li>Keys starting with <code>_</code> are hidden in cart/checkout. Visible keys are shown on the cart line, the order, and order emails, so use <strong>customer-readable labels and values</strong>, in English.</li>
+<li>If two lines share the same <code>label</code>, the later one overwrites the earlier one. Keep labels unique.</li>
+<li>The page writes <code>_total_cents</code> and <code>_config_id</code> itself; anything you send under those keys is overwritten.</li>
+</ul>
+<hr>
+<h2 id="5-how-shopify-turns-your-message-into-a-cart-line"><a class="anchor" href="#5-how-shopify-turns-your-message-into-a-cart-line" aria-hidden="true">#</a>5. How Shopify turns your message into a cart line</h2>
+<p>One cap = <strong>one cart line</strong>. There is no variant id in your message. Instead:</p>
+<ol>
+<li>The page takes the model from <code>configuratorId</code> by dropping the bed suffix: <code>ford-f150-5-5</code> → <code>ford-f150</code>, <code>toyota-tacoma-6</code> → <code>toyota-tacoma</code>.</li>
+<li>It looks up a <strong>hidden &quot;Custom build&quot; product</strong> for that model. Each product has one variant per possible total price (683–767 variants per model).</li>
+<li>It picks the variant whose price <strong>equals <code>totalCents</code> exactly</strong>, then calls <code>POST /cart/add.js</code> with that variant, quantity 1, and your <code>properties</code>.</li>
+<li>Shopify charges the <strong>variant price</strong>. The total in the message is never used as an amount, only as a lookup key.</li>
+</ol>
+<div class="table-wrap"><table><thead><tr>
+<th>Model</th>
+<th>Product handle</th>
+<th>Variants</th>
+<th>Price range</th>
+</tr>
+</thead><tbody><tr>
+<td>Ford F-150</td>
+<td><code>truck-cap-ford-f150</code></td>
+<td>767</td>
+<td>$2,299.00 – $4,964.00</td>
+</tr>
+<tr>
+<td>Ram 1500</td>
+<td><code>truck-cap-ram-1500</code></td>
+<td>767</td>
+<td>$2,299.00 – $4,964.00</td>
+</tr>
+<tr>
+<td>Chevrolet Silverado 1500</td>
+<td><code>truck-cap-chevy-silverado</code></td>
+<td>767</td>
+<td>$2,299.00 – $4,964.00</td>
+</tr>
+<tr>
+<td>Toyota Tacoma</td>
+<td><code>truck-cap-toyota-tacoma</code></td>
+<td>683</td>
+<td>$2,199.00 – $4,664.00</td>
+</tr>
+</tbody></table></div>
+<p>The lookup uses the model and the total only (not the package or the bed). Two different builds with the same total simply use the same variant: it only carries the price. The real configuration is recorded in the line properties (<code>_config</code>, <code>_config_id</code>).</p>
+<p><strong>Consequence:</strong> if your total is not one of the existing prices for the model, nothing is added and the customer sees <em>&quot;This build cannot be added to the cart yet (no matching price).&quot;</em> Hence §6.</p>
+<hr>
+<h2 id="6-price-consistency-the-1-thing-that-will-break"><a class="anchor" href="#6-price-consistency-the-1-thing-that-will-break" aria-hidden="true">#</a>6. Price consistency (the #1 thing that will break)</h2>
+<p>The prices come from the customer&#39;s product sheet (<code>Shellter-Product-Sheet</code>, USD as of 6 Oct 2026; package prices include delivery). The variants of each model are generated from it by <a href="../scripts/import-custom-build.mjs"><code>scripts/import-custom-build.mjs</code></a>, which is the machine-readable copy of the rules.</p>
+<p><strong>Package price (the base of the total)</strong>, by truck and bed:</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Truck</th>
+<th>PRO short / long bed</th>
+<th>PRO+ short / long bed</th>
+</tr>
+</thead><tbody><tr>
+<td>Ford F-150 (5.5 ft / 6.5 ft)</td>
+<td>$2,299 / $2,698</td>
+<td>$3,199 / $3,599</td>
+</tr>
+<tr>
+<td>Ram 1500 (5.7 ft / 6.4 ft)</td>
+<td>$2,299 / $2,698</td>
+<td>$3,199 / $3,599</td>
+</tr>
+<tr>
+<td>Chevrolet Silverado 1500 (5.8 ft / 6.5 ft)</td>
+<td>$2,299 / $2,698</td>
+<td>$3,199 / $3,599</td>
+</tr>
+<tr>
+<td>Toyota Tacoma (5 ft / 6 ft)</td>
+<td>$2,199 / $2,399</td>
+<td>$2,999 / $3,299</td>
+</tr>
+</tbody></table></div>
+<p><strong>Options (added to the package price):</strong></p>
+<div class="table-wrap"><table><thead><tr>
+<th>SKU</th>
+<th>Option</th>
+<th>Price</th>
+<th>Rule</th>
+</tr>
+</thead><tbody><tr>
+<td>ELK-1</td>
+<td>T-handle latch upgrade (electric)</td>
+<td>+$299</td>
+<td>Optional, 1 per cap</td>
+</tr>
+<tr>
+<td>GLASS-1</td>
+<td>Front &amp; rear glass</td>
+<td>+$149</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td>GUARD-1</td>
+<td>Glass protection panels (front + rear)</td>
+<td>+$129</td>
+<td>Only with GLASS-1</td>
+</tr>
+<tr>
+<td>DRAWER</td>
+<td>Side shelf drawer</td>
+<td>+$699</td>
+<td><strong>PRO: max 1.</strong> PRO+ already includes 2: cannot be added or removed, no surcharge</td>
+</tr>
+<tr>
+<td>DIV</td>
+<td>Vertical divider</td>
+<td>+$49 each</td>
+<td>Max 4 per side shelf (8 per cap)</td>
+</tr>
+<tr>
+<td>SHEP</td>
+<td>Shelf panel</td>
+<td>+$99 each</td>
+<td>Max 2 per side shelf; needs at least 1 divider in the same side shelf</td>
+</tr>
+</tbody></table></div>
+<p>Included in every cap at $0 (show as &quot;Included&quot;, never as a priced line): PLK-1 push latch locks, SIDE-SHELF (2 per cap, driver + passenger). Cap color Black or White: +$0. Truck body color in the 3D preview is not a product: keep it out of <code>lines</code> and <code>properties</code>.</p>
+<p><code>total = package price + options</code>. Bed length changes the package price (table above); it has no other effect.</p>
+<p><strong>Rules for the builder:</strong></p>
+<ul>
+<li>The builder&#39;s total must be computed from exactly this sheet, in <strong>integer cents</strong>. No rounding, taxes or discounts inside the builder.</li>
+<li><strong>Respect the option limits above.</strong> A build that breaks them (for example PRO + 2 drawers, a shelf panel without a divider) produces a total that is not in the table, so &quot;Add to cart&quot; fails.</li>
+<li><strong>Do not change a price, add an option, or add a combination without telling us first.</strong></li>
+<li>Price changes are <em>not</em> a builder release: when the sheet changes, we update the Shopify variants and re-run the import. But both sides must change <strong>at the same time</strong>.</li>
+</ul>
+<p><strong>What the sheet asks the builder to fix</strong> (from the sheet&#39;s &quot;Configurator Check&quot; tab, checked 27 Oct 2026 on <code>shellter.w3d.com.cn</code> v1.0.3; please confirm the version behind <code>builder_url</code> is the same):</p>
+<div class="table-wrap"><table><thead><tr>
+<th>#</th>
+<th>Item</th>
+<th>Builder at the check</th>
+<th>Required</th>
+</tr>
+</thead><tbody><tr>
+<td>1</td>
+<td>Chevrolet Silverado 1500</td>
+<td>Not available</td>
+<td>Add 5.8 ft and 6.5 ft beds (PRO-S58, PRO-S65, PLUS-S58, PLUS-S65)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>PRO price, F-150 6.5 ft</td>
+<td>$2,688</td>
+<td><strong>$2,698</strong> (same as PRO-R64)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Drawers on PRO</td>
+<td>Offers &quot;Two drawers +$1,398&quot;</td>
+<td>Max 1 drawer ($699). Two drawers = choose PRO+</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Shipping text on the review screen</td>
+<td>&quot;Shipping and tax are not included&quot;</td>
+<td>&quot;Delivery included. Tax calculated at checkout.&quot;</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Name &quot;Toolbox&quot; (step 4, package cards, review screen)</td>
+<td>&quot;Toolbox&quot;</td>
+<td>Rename to <strong>&quot;Side Shelf&quot;</strong> everywhere. Never call it a toolbox</td>
+</tr>
+<tr>
+<td>6</td>
+<td>PRO+ wording</td>
+<td>&quot;Two empty toolboxes&quot;</td>
+<td>&quot;Side shelf with drawer&quot; for each side</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Premium packaging as a PRO+ feature</td>
+<td>Not mentioned</td>
+<td>To confirm with the customer</td>
+</tr>
+</tbody></table></div>
+<p>Everything else in the sheet (colors, push latch locks, T-handle latch +$299, glass +$149, glass protection +$129, dividers $49 up to 4 per side, shelf panels $99 up to 2 per side with a divider, PRO+ with 2 drawers) already matches the builder.</p>
+<hr>
+<h2 id="7-testing"><a class="anchor" href="#7-testing" aria-hidden="true">#</a>7. Testing</h2>
+<h3 id="7-1-local-without-shopify"><a class="anchor" href="#7-1-local-without-shopify" aria-hidden="true">#</a>7.1 Local, without Shopify</h3>
+<p>Open the builder in a page that is allowed in <code>ALLOWED_PARENTS</code> (or temporarily add <code>http://localhost:PORT</code>). Post <code>{ type: &#39;shellter:init&#39;, configuratorId: &#39;ford-f150-5-5&#39;, package: &#39;pro&#39;, variantId: 1, sku: &#39;X&#39;, currency: &#39;USD&#39; }</code> from the parent window and verify the builder preselects the truck; then click &quot;Add to cart&quot; and verify the parent receives a correctly shaped <code>shellter:add-to-cart</code>.</p>
+<h3 id="7-2-on-the-shopify-dev-theme-full-end-to-end"><a class="anchor" href="#7-2-on-the-shopify-dev-theme-full-end-to-end" aria-hidden="true">#</a>7.2 On the Shopify dev theme (full end-to-end)</h3>
+<ul>
+<li>Dev theme: <strong>#168969175110</strong> on <code>fn1vxs-ur.myshopify.com</code> (preview via the theme preview link, which needs store access; ask us for a preview link/password).</li>
+<li>Open a PRO product page (e.g. <code>shellter-pro-truck-cap</code>), click the build-in-3D button, configure, click <strong>Add to cart</strong>.</li>
+<li>Expected: dialog closes, browser goes to <code>/cart</code>, one line &quot;Truck Cap · Ford F-150 …&quot; priced at your total, with your readable properties listed.</li>
+</ul>
+<h3 id="7-3-acceptance-checklist"><a class="anchor" href="#7-3-acceptance-checklist" aria-hidden="true">#</a>7.3 Acceptance checklist</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>#</th>
+<th>Check</th>
+<th>Expected</th>
+</tr>
+</thead><tbody><tr>
+<td>1</td>
+<td>Open the builder from PRO / PLUS and from 3 different trucks</td>
+<td>Truck, bed, package preselected correctly each time</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Reopen the dialog / <code>init</code> sent twice</td>
+<td>No duplicate state, no crash</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Add to cart with default options</td>
+<td>1 cart line, price = builder total</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Add to cart with max options (PRO: T-handle latch + glass + protection + 1 drawer + 8 dividers + 4 shelf panels)</td>
+<td>Same, and <code>properties</code> ≤ 20 keys</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Click &quot;Add to cart&quot; twice quickly</td>
+<td>Only one request goes out (button disabled)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Forced error (e.g. send a total that does not exist)</td>
+<td>Error banner shows, busy state ends, builder stays usable</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Cart line properties</td>
+<td>Readable lines; <code>_</code>-keys not visible in cart</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Change a build option, re-add</td>
+<td>New line with new total; no stale properties</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Open the builder standalone (no parent)</td>
+<td>No JS errors; <code>addToCart</code> shows &quot;shellter:init not received yet&quot;</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Message from a wrong origin</td>
+<td>Ignored</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="8-troubleshooting"><a class="anchor" href="#8-troubleshooting" aria-hidden="true">#</a>8. Troubleshooting</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+</tr>
+</thead><tbody><tr>
+<td>Nothing happens on &quot;Add to cart&quot;</td>
+<td><code>parentOrigin</code> is null: <code>init</code> never arrived (origin not in <code>ALLOWED_PARENTS</code>, or <code>ready</code> was sent before the listener existed)</td>
+</tr>
+<tr>
+<td><code>shellter:init not received yet</code></td>
+<td>Same as above, or the builder was opened outside the PDP dialog</td>
+</tr>
+<tr>
+<td>&quot;Invalid items&quot;</td>
+<td><code>totalCents</code> not an integer, a property value is a number/object, &gt; 20 keys, key &gt; 100 chars, or value &gt; 255 chars</td>
+</tr>
+<tr>
+<td>&quot;no matching price&quot;</td>
+<td>The total is not one of the prices for that model: price list differs or an option limit is broken (§6, e.g. PRO + 2 drawers), or the variant is unavailable/not yet created</td>
+</tr>
+<tr>
+<td>Dialog stays blank</td>
+<td>Builder blocks framing (<code>X-Frame-Options</code> / <code>frame-ancestors</code>), or the store origin is not allowed</td>
+</tr>
+<tr>
+<td>Cart line shows weird/missing options</td>
+<td><code>lines</code> label/value not strings, or duplicate labels</td>
+</tr>
+<tr>
+<td>Spinner never stops</td>
+<td><code>shellter:added</code> / <code>shellter:error</code> was not handled: keep the <code>message</code> listener from <code>atc.js</code></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="9-open-questions-need-an-answer-from-the-project-owner-builder-team"><a class="anchor" href="#9-open-questions-need-an-answer-from-the-project-owner-builder-team" aria-hidden="true">#</a>9. Open questions (need an answer from the project owner / builder team)</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>#</th>
+<th>Question</th>
+<th>Owner</th>
+</tr>
+</thead><tbody><tr>
+<td>1</td>
+<td>Production custom domain to add to <code>ALLOWED_PARENTS</code></td>
+<td>Project owner</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Premium packaging as a PRO+ feature: keep it (then show it on the PRO+ card in the builder)?</td>
+<td>Customer (Barry)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Model years and fitment: still &quot;to confirm&quot; with the factory, and a wrong year means a cap that does not fit</td>
+<td>Customer (TJC)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Are the &quot;fix&quot; items in §6 already done in the builder version behind <code>builder_url</code>?</td>
+<td>Builder team</td>
+</tr>
+</tbody></table></div>
+
+</main>
+</div>
+</body>
+</html>
