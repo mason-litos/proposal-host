@@ -190,9 +190,9 @@
   </header>
 
   <div class="stat-row">
-    <div class="stat"><span class="n hero">$3,470</span><span class="extra">130h</span><span class="label">All items, including product page and home (§5)</span></div>
-    <div class="stat"><span class="n">$3,070</span><span class="extra">114h</span><span class="label">Core ordering flow only (§5)</span></div>
-    <div class="stat"><span class="n">Feasible</span><span class="label">All six features work on Grow, two with workarounds (§4)</span></div>
+    <div class="stat"><span class="n hero">$3,050</span><span class="extra">95h</span><span class="label">All items, including product page and home (§6)</span></div>
+    <div class="stat"><span class="n">$2,690</span><span class="extra">83h</span><span class="label">Core ordering flow only (§6)</span></div>
+    <div class="stat"><span class="n">Feasible</span><span class="label">All six features work on Grow, two with workarounds (§5)</span></div>
   </div>
 
   <p>All six features can be built on the Grow plan. We recommend theme changes for the buyer screens and a small custom app that turns each request into a draft order and a purchase-order email.</p>
@@ -232,6 +232,16 @@
   .lanes .node.split::before { content:"\2199"; left:0.4rem; }
   .lanes .node.split::after { content:"\2198"; left:auto; right:0.4rem; }
   .lanes .node.end::after { display:none; }
+  .seq { overflow-x:auto; border:1px solid var(--paper-line); border-radius:10px; padding:0.7rem; margin:0.9rem 0; }
+  .mail { border:1px solid var(--paper-line); border-radius:10px; box-shadow:var(--shadow); overflow:hidden; margin:0.9rem 0; font-size:0.84rem; }
+  .mail-head { background:var(--paper-raised); border-bottom:1px solid var(--paper-line); padding:0.7rem 1rem; display:flex; flex-direction:column; }
+  .mail-head span { font-size:0.76rem; color:var(--ink-muted); overflow-wrap:anywhere; }
+  .mail-body { padding:0.4rem 1rem 0.8rem; }
+  .mail-scroll { overflow-x:auto; }
+  .mail td, .mail thead th { padding:0.4rem 0.4rem; font-size:0.8rem; }
+  .mail .r { text-align:right; }
+  .mail tr.sum td { font-weight:700; border-top:2px solid var(--ink); }
+  @media print { .seq,.mail { break-inside:avoid; } }
   @media (max-width:640px) {
     .lanes .node.to-right::after, .lanes .node.split::after { content:"\2193"; left:50%; right:auto; bottom:-1.3rem; transform:translateX(-50%); }
     .lanes .node.split::before { display:none; }
@@ -264,7 +274,7 @@
       <div class="node buyer c1"><b><span class="step">1</span>Browse and add</b>Picks EXW, CIF or DDP once, then "Quick add" on the collection.</div>
       <div class="node buyer c1"><b><span class="step">2</span>Check the cart</b>Adjusts quantities in the drawer and clicks "Request invoice".</div>
       <div class="node buyer c1 to-right"><b><span class="step">3</span>Send request</b>Adds billing, shipping and notes, ticks the confirmation and sends.</div>
-      <div class="node app c2"><b><span class="step">4</span>Process the request</b>Checks it, confirms the prices and gives it a number (§1.2).</div>
+      <div class="node app c2"><b><span class="step">4</span>Process the request</b>Checks it, confirms the prices and gives it a number (§1.3).</div>
       <div class="node app c2 split"><b><span class="step">5</span>Draft order and email</b>Draft order in Shopify. Purchase-order email to the B2B inbox and the buyer.</div>
       <div class="node buyer c1 end"><b><span class="step">6</span>"Request sent"</b>Sees the request number. The cart is emptied.</div>
       <div class="node team c3"><b><span class="step">7</span>Review and confirm</b>Opens the draft order, adjusts if needed, confirms by email.</div>
@@ -274,7 +284,65 @@
     <p><strong>No payment happens on the site.</strong></p>
     <div class="callout"><strong>Team rule:</strong> don't use "Send invoice" on the draft order. That Shopify email links the buyer to online payment.</div>
 
-    <h3>1.2 What the app does when the buyer clicks "Send request"</h3>
+    <h3>1.2 Which systems talk to each other</h3>
+    <p>One click on "Send request" runs these calls. Dashed lines are replies.</p>
+    <div class="seq">
+<svg viewBox="0 0 880 538" role="img" aria-label="Sequence of calls between the store page, the custom app, Shopify, the email service and the inboxes when a request is sent" style="width:100%;min-width:640px;height:auto;display:block;font-family:var(--font-body)">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16273a"/></marker></defs>
+<line x1="85" y1="52" x2="85" y2="534" stroke="#c5d0d8" stroke-dasharray="4 4"/>
+<rect x="26.0" y="6" width="118" height="46" rx="8" fill="#eef7fb" stroke="#0f7bab"/>
+<text x="85" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="#16273a">Store page</text>
+<text x="85" y="43" text-anchor="middle" font-size="11" fill="#5a6b7a">buyer&#8217;s browser</text>
+<line x1="300" y1="52" x2="300" y2="534" stroke="#c5d0d8" stroke-dasharray="4 4"/>
+<rect x="241.0" y="6" width="118" height="46" rx="8" fill="#fdf1ea" stroke="#e2632b"/>
+<text x="300" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="#16273a">Custom app</text>
+<text x="300" y="43" text-anchor="middle" font-size="11" fill="#5a6b7a">our server</text>
+<line x1="515" y1="52" x2="515" y2="534" stroke="#c5d0d8" stroke-dasharray="4 4"/>
+<rect x="456.0" y="6" width="118" height="46" rx="8" fill="#edf6f0" stroke="#3d7a52"/>
+<text x="515" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="#16273a">Shopify</text>
+<text x="515" y="43" text-anchor="middle" font-size="11" fill="#5a6b7a">Admin API</text>
+<line x1="680" y1="52" x2="680" y2="534" stroke="#c5d0d8" stroke-dasharray="4 4"/>
+<rect x="621.0" y="6" width="118" height="46" rx="8" fill="#f5f8fa" stroke="#5a6b7a"/>
+<text x="680" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="#16273a">Email service</text>
+<text x="680" y="43" text-anchor="middle" font-size="11" fill="#5a6b7a">brand domain</text>
+<line x1="815" y1="52" x2="815" y2="534" stroke="#c5d0d8" stroke-dasharray="4 4"/>
+<rect x="759.0" y="6" width="112" height="46" rx="8" fill="#eef7fb" stroke="#0f7bab"/>
+<text x="815" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="#16273a">Inboxes</text>
+<text x="815" y="43" text-anchor="middle" font-size="11" fill="#5a6b7a">team + buyer</text>
+<line x1="85" y1="92" x2="298" y2="92" stroke="#16273a" stroke-width="1.3" marker-end="url(#ah)"/>
+<circle cx="85" cy="92" r="9" fill="#16273a"/><text x="85" y="95.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">1</text>
+<text x="192.5" y="85" text-anchor="middle" font-size="12" fill="#16273a" stroke="#fff" stroke-width="4" paint-order="stroke">Cart, term, details, total seen</text>
+<line x1="300" y1="136" x2="513" y2="136" stroke="#16273a" stroke-width="1.3" marker-end="url(#ah)"/>
+<circle cx="300" cy="136" r="9" fill="#16273a"/><text x="300" y="139.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">2</text>
+<text x="407.5" y="129" text-anchor="middle" font-size="12" fill="#16273a" stroke="#fff" stroke-width="4" paint-order="stroke">Read buyer approval and term prices</text>
+<line x1="515" y1="180" x2="302" y2="180" stroke="#16273a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<circle cx="515" cy="180" r="9" fill="#16273a"/><text x="515" y="183.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">3</text>
+<text x="407.5" y="173" text-anchor="middle" font-size="12" fill="#16273a" stroke="#fff" stroke-width="4" paint-order="stroke">Customer and variant prices</text>
+<path d="M300 212h28v18h-26" fill="none" stroke="#16273a" stroke-width="1.3" marker-end="url(#ah)"/>
+<circle cx="300" cy="212" r="9" fill="#16273a"/><text x="300" y="215.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">4</text>
+<text x="338" y="225" font-size="12" fill="#16273a" stroke="#fff" stroke-width="5" paint-order="stroke">Check, recalculate, save as REQ-0001</text>
+<line x1="300" y1="268" x2="513" y2="268" stroke="#16273a" stroke-width="1.3" marker-end="url(#ah)"/>
+<circle cx="300" cy="268" r="9" fill="#16273a"/><text x="300" y="271.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">5</text>
+<text x="407.5" y="261" text-anchor="middle" font-size="12" fill="#16273a" stroke="#fff" stroke-width="4" paint-order="stroke">Create draft order</text>
+<line x1="515" y1="312" x2="302" y2="312" stroke="#16273a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<circle cx="515" cy="312" r="9" fill="#16273a"/><text x="515" y="315.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">6</text>
+<text x="407.5" y="305" text-anchor="middle" font-size="12" fill="#16273a" stroke="#fff" stroke-width="4" paint-order="stroke">Draft order number</text>
+<line x1="300" y1="356" x2="678" y2="356" stroke="#16273a" stroke-width="1.3" marker-end="url(#ah)"/>
+<circle cx="300" cy="356" r="9" fill="#16273a"/><text x="300" y="359.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">7</text>
+<text x="490.0" y="349" text-anchor="middle" font-size="12" fill="#16273a" stroke="#fff" stroke-width="4" paint-order="stroke">Send purchase order</text>
+<line x1="680" y1="400" x2="813" y2="400" stroke="#16273a" stroke-width="1.3" marker-end="url(#ah)"/>
+<circle cx="680" cy="400" r="9" fill="#16273a"/><text x="680" y="403.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">8</text>
+<text x="874" y="393" text-anchor="end" font-size="12" fill="#16273a" stroke="#fff" stroke-width="4" paint-order="stroke">Email to team and buyer</text>
+<line x1="300" y1="444" x2="87" y2="444" stroke="#16273a" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<circle cx="300" cy="444" r="9" fill="#16273a"/><text x="300" y="447.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">9</text>
+<text x="192.5" y="437" text-anchor="middle" font-size="12" fill="#16273a" stroke="#fff" stroke-width="4" paint-order="stroke">Request number</text>
+<path d="M85 476h28v18h-26" fill="none" stroke="#16273a" stroke-width="1.3" marker-end="url(#ah)"/>
+<circle cx="85" cy="476" r="9" fill="#16273a"/><text x="85" y="479.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">10</text>
+<text x="123" y="489" font-size="12" fill="#16273a" stroke="#fff" stroke-width="5" paint-order="stroke">Empty cart, show &#8220;Request sent&#8221;</text>
+</svg>
+    </div>
+
+    <h3>1.3 What the app does when the buyer clicks "Send request"</h3>
     <p>Left: the normal path. Right: what happens if a step fails.</p>
     <div class="pipe">
       <div class="node app"><b><span class="step">A</span>Receive</b>Products, quantities, price term, buyer details and the total the buyer saw.<span class="tech">Shopify app proxy</span></div>
@@ -305,11 +373,11 @@
       <div class="fail"><strong>Fails:</strong> retried and alerted, same as above.</div>
     </div>
     <div class="pipe">
-      <div class="node app last"><b><span class="step">G</span>Finish</b>Saves billing and shipping for next time and confirms to the page.<span class="tech">customer record</span></div>
+      <div class="node app last"><b><span class="step">G</span>Finish</b>Confirms to the page. Optionally saves billing and shipping for next time.<span class="tech">response to the request page</span></div>
     </div>
     <p>The app also has a settings screen where the team changes recipient addresses and order window dates.</p>
 
-    <h3>1.3 How prices work</h3>
+    <h3>1.4 How prices work</h3>
     <p>Each product carries three wholesale prices, typed in by the brand. The site doesn't calculate freight or duties. Sample prices for one bag:</p>
     <div class="terms">
       <div class="term"><span class="code">EXW</span><span class="price">$100</span>Buyer arranges pickup from the brand's warehouse.</div>
@@ -327,10 +395,118 @@
       <div class="node team"><b>Draft order and email</b>Term, unit prices, total</div>
     </div>
     <p>Prices on the site are estimates; the final amount is the one on the invoice.</p>
+
+    <h3>1.5 What goes into the draft order and the email</h3>
+    <div class="table-wrap">
+      <table>
+        <colgroup><col style="width:12rem"><col></colgroup>
+        <thead><tr><th>In the draft order</th><th>Comes from</th></tr></thead>
+        <tbody>
+          <tr><td class="label-cell">Customer</td><td>The signed-in buyer account</td></tr>
+          <tr><td class="label-cell">Products and quantities</td><td>The cart, linked to the real variants so SKUs are kept</td></tr>
+          <tr><td class="label-cell">Unit prices</td><td>The selected term's price, read from Shopify</td></tr>
+          <tr><td class="label-cell">Billing, VAT ID, shipping</td><td>The request form</td></tr>
+          <tr><td class="label-cell">Note</td><td>The buyer's notes</td></tr>
+          <tr><td class="label-cell">Tags</td><td>Request number and term, e.g. REQ-0001 and CIF, so the team can filter</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The email the team and the buyer receive (sample data from your wireframe):</p>
+    <div class="mail">
+      <div class="mail-head">
+        <strong>[B2B] Invoice request: [Buyer company] · REQ-0001</strong>
+        <span>To: [B2B inbox] · Copy: [buyer@company.com] · Reply-to: [buyer@company.com]</span>
+      </div>
+      <div class="mail-body">
+        <p><b>Buyer</b> [Company] · [Name] · [Email]<br><b>Billing</b> [Address, VAT ID]<br><b>Ship to</b> [Address or forwarder]<br><b>Terms</b> CIF · <b>Notes</b> [Buyer notes]</p>
+        <div class="mail-scroll">
+          <table>
+            <colgroup><col style="width:5.5rem"><col><col style="width:5rem"><col style="width:3.5rem"><col style="width:4.5rem"><col style="width:5rem"></colgroup>
+            <thead><tr><th>Ref</th><th>Style</th><th>Colour</th><th class="r">Qty</th><th class="r">Unit</th><th class="r">Total</th></tr></thead>
+            <tbody><tr><td>MS-001</td><td>Bag Style 01</td><td>Black</td><td class="r">4</td><td class="r">$115</td><td class="r">$460</td></tr><tr><td>MS-001</td><td>Bag Style 01</td><td>Brown</td><td class="r">2</td><td class="r">$115</td><td class="r">$230</td></tr><tr><td>MS-002</td><td>Bag Style 02</td><td>Black</td><td class="r">2</td><td class="r">$160</td><td class="r">$320</td></tr><tr><td>MS-002</td><td>Bag Style 02</td><td>Ivory</td><td class="r">3</td><td class="r">$160</td><td class="r">$480</td></tr><tr><td>MS-003</td><td>Wallet Style 03</td><td>Black</td><td class="r">6</td><td class="r">$92</td><td class="r">$552</td></tr><tr class="sum"><td colspan="3">Total (estimate)</td><td class="r">17</td><td></td><td class="r">$2,042</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <h3>1.6 The life of one request</h3>
+    <div class="chain">
+      <div class="node app"><b>Received</b>Saved with its number</div>
+      <span class="arrow">&rarr;</span>
+      <div class="node app"><b>Draft created</b>Visible in Shopify Drafts</div>
+      <span class="arrow">&rarr;</span>
+      <div class="node app"><b>Emailed</b>Team and buyer have it</div>
+      <span class="arrow">&rarr;</span>
+      <div class="node team"><b>Confirmed</b>Team checks and invoices</div>
+      <span class="arrow">&rarr;</span>
+      <div class="node team"><b>Paid</b>Draft becomes an order</div>
+    </div>
+    <ul>
+      <li><strong>Orange steps</strong> are automatic. If one is stuck, the app retries it and alerts the team.</li>
+      <li><strong>Green steps</strong> are done by your team in Shopify and email.</li>
+      <li><strong>Buyer changes their mind:</strong> the team edits or deletes the draft, or the buyer sends a new request.</li>
+      <li><strong>Order window closed:</strong> add buttons disappear, and the app also rejects any request sent after the closing date.</li>
+    </ul>
   </section>
 
   <section class="section">
-    <div class="section-head"><span class="section-num">2</span><h2>Request email: build options</h2></div>
+    <div class="section-head"><span class="section-num">2</span><h2>Buyer sign-in and approval</h2></div>
+    <p>This is how the store knows a visitor is one of your wholesale buyers. It is needed so that:</p>
+    <ul>
+      <li>only approved buyers see wholesale prices and send requests;</li>
+      <li>each draft order and email is tied to the right buyer and company;</li>
+      <li>company, contact and email are filled in for them.</li>
+    </ul>
+    <div class="callout"><strong>Not in the quote.</strong> You listed sign-in and approval as covered separately. This is our recommendation, and we quote it once the client agrees.</div>
+
+    <h3>2.1 Recommended: Shopify's own sign-in with B2B companies</h3>
+    <p>Buyers enter their email and get a <a href="https://help.shopify.com/en/manual/customers/customer-accounts" target="_blank" rel="noopener">6-digit code</a>. There is no password and no separate login system to maintain. A buyer is "approved" when your team has added them to a company in Shopify.</p>
+    <p><strong>Existing buyers</strong> (set up once, before the season):</p>
+    <div class="chain">
+      <div class="node team"><b><span class="step">1</span>Add the buyer</b>Team creates the company and the buyer's email in Shopify</div>
+      <span class="arrow">&rarr;</span>
+      <div class="node team"><b><span class="step">2</span>Share the link</b>Team sends the store address</div>
+      <span class="arrow">&rarr;</span>
+      <div class="node buyer"><b><span class="step">3</span>Sign in</b>Email, then the 6-digit code</div>
+      <span class="arrow">&rarr;</span>
+      <div class="node buyer"><b><span class="step">4</span>Order</b>Browses and sends requests (§1)</div>
+    </div>
+    <p><strong>New buyers:</strong></p>
+    <div class="chain">
+      <div class="node buyer"><b><span class="step">1</span>Apply</b>Form on the global store, or an email to your team</div>
+      <span class="arrow">&rarr;</span>
+      <div class="node team"><b><span class="step">2</span>Review</b>Team approves or declines</div>
+      <span class="arrow">&rarr;</span>
+      <div class="node team"><b><span class="step">3</span>Add the buyer</b>Company and email created in Shopify</div>
+      <span class="arrow">&rarr;</span>
+      <div class="node buyer"><b><span class="step">4</span>Sign in</b>Same as existing buyers</div>
+    </div>
+
+    <h3>2.2 Who can do what</h3>
+    <div class="table-wrap">
+      <table>
+        <colgroup><col style="width:15rem"><col><col></colgroup>
+        <thead><tr><th>Visitor</th><th>Sees the store and prices</th><th>Can send a request</th></tr></thead>
+        <tbody>
+          <tr><td class="label-cell">Not signed in</td><td>No, sign-in is requested</td><td>No</td></tr>
+          <tr><td class="label-cell">Signed in, not in a company</td><td>No</td><td>No, the app rejects it</td></tr>
+          <tr><td class="label-cell">Approved buyer</td><td>Yes</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Anyone can request a sign-in code, so signing in alone does not give access. The block is Shopify's setting <a href="https://help.shopify.com/en/manual/b2b/customer-login-and-accounts" target="_blank" rel="noopener">"Restrict access to B2B customers only"</a>, with a small theme change that sends visitors to sign in. While the setting is on, new buyers can't apply on the B2B store itself, which is why the form sits outside it.</p>
+    <p>Companies can also be set to <a href="https://help.shopify.com/en/manual/b2b/checkout-and-orders/draft-orders" target="_blank" rel="noopener">submit orders for approval</a>. A buyer who reaches checkout then pays nothing, a second safeguard for §4.5.</p>
+
+    <h3>2.3 What we test first</h3>
+    <ul>
+      <li>The app receives the signed-in buyer's ID with this sign-in method. The app's checks depend on it.</li>
+      <li>Wholesale prices can't be read from Shopify's public product data. If they can, we change what is stored in the main price field (§4.6).</li>
+      <li>The access restriction is available on the client's Grow store.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><span class="section-num">3</span><h2>Request email: build options</h2></div>
     <p>You flagged this as the most important part.</p>
     <div class="table-wrap">
       <table>
@@ -347,40 +523,41 @@
   </section>
 
   <section class="section">
-    <div class="section-head"><span class="section-num">3</span><h2>Feature by feature</h2></div>
+    <div class="section-head"><span class="section-num">4</span><h2>Feature by feature</h2></div>
     <p>Your global store (global.margesherwood.com) runs the <strong>Broadcast 6.2.0</strong> theme. We'd start the new store from a copy of it.</p>
 
-    <h3>3.1 Quick add (theme change)</h3>
+    <h3>4.1 Quick add (theme change)</h3>
     <p>Broadcast already has a quick add popup. The in-card option picker in your wireframe is custom work, and it can handle colour plus size in the card.</p>
-    <p>If the client accepts the theme's popup instead, this item drops from 10h to about 3h.</p>
+    <p>If the client accepts the theme's popup instead, this item drops from 8h to about 3h.</p>
 
-    <h3>3.2 Cart drawer (theme change)</h3>
+    <h3>4.2 Cart drawer (theme change)</h3>
     <p>We add "Request invoice" in place of "Checkout" and a typed quantity field. We recommend the field for buyers ordering 30 or more units.</p>
 
-    <h3>3.3 Invoice request page (theme change)</h3>
+    <h3>4.3 Invoice request page (theme change)</h3>
     <ul>
       <li>The page reads the live Shopify cart, so nothing is re-entered.</li>
       <li>The cart is emptied only after the request is received.</li>
       <li>The app numbers requests in sequence.</li>
-      <li>Billing and shipping details are saved to the buyer's account and pre-filled next time.</li>
+      <li>Company, contact and email are pre-filled from the signed-in account.</li>
+      <li>Optional: save billing and shipping details and pre-fill them next time (4h, §6).</li>
     </ul>
 
-    <h3>3.4 Request email and draft order (custom app)</h3>
-    <p>See §1.2 and §2. Includes a settings screen for recipient addresses and order window dates. An Excel attachment is an optional extra (6h).</p>
+    <h3>4.4 Request email and draft order (custom app)</h3>
+    <p>See §1.2 to §1.6 and §3. Includes a settings screen for recipient addresses and order window dates. An Excel attachment is an optional extra (6h).</p>
 
-    <h3>3.5 Blocking checkout (settings and theme)</h3>
+    <h3>4.5 Blocking checkout (settings and theme)</h3>
     <p>Hiding the buttons is not enough, because checkout can still be opened by URL. We remove the buttons, leave <strong>every payment method off, PayPal included</strong>, and test that no order can be completed.</p>
 
-    <h3>3.6 Incoterms pricing (theme and app)</h3>
+    <h3>4.6 Incoterms pricing (theme and app)</h3>
     <p>Your recommended option works, but we'd not build the terms as a variant option. Colour, size and terms would fill all 3 options Shopify allows, triple the variants, and make switching the cart's term clumsy.</p>
-    <p>Instead, each variant stores three prices (§1.3). The buyer still gets what your wireframe shows: a selector, a comparison table and prices that update. No options app is needed.</p>
+    <p>Instead, each variant stores three prices (§1.4). The buyer still gets what your wireframe shows: a selector, a comparison table and prices that update. No options app is needed.</p>
     <ul>
       <li>The client enters three prices per variant. We provide the import template.</li>
       <li>Shopify's own price field is set to DDP, the highest, as a safeguard.</li>
       <li>The alternative (term fixed per buyer) uses the same prices, with the term taken from a customer tag.</li>
     </ul>
 
-    <h3>3.7 Product page and home (theme change)</h3>
+    <h3>4.7 Product page and home (theme change)</h3>
     <ul>
       <li>Product page: one gallery with video, and accordions open by default.</li>
       <li>Home: order window banner, "Orders closed" state that removes add buttons, collection cards, ordering steps and contact.</li>
@@ -389,14 +566,14 @@
   </section>
 
   <section class="section">
-    <div class="section-head"><span class="section-num">4</span><h2>Grow plan limits and workarounds</h2></div>
+    <div class="section-head"><span class="section-num">5</span><h2>Grow plan limits and workarounds</h2></div>
     <div class="table-wrap">
       <table>
         <colgroup><col><col></colgroup>
         <thead><tr><th>Limit</th><th>Workaround</th></tr></thead>
         <tbody>
-          <tr><td>A custom app can't block checkout in code; that <a href="https://shopify.dev/docs/api/functions/latest" target="_blank" rel="noopener">needs Plus</a></td><td>§3.5. If the client wants a hard block as well, add a public App Store checkout rules app</td></tr>
-          <tr><td>3 options per product (all plans)</td><td>Three stored prices per variant (§3.6)</td></tr>
+          <tr><td>A custom app can't block checkout in code; that <a href="https://shopify.dev/docs/api/functions/latest" target="_blank" rel="noopener">needs Plus</a></td><td>§4.5. If the client wants a hard block as well, add a public App Store checkout rules app</td></tr>
+          <tr><td>3 options per product (all plans)</td><td>Three stored prices per variant (§4.6)</td></tr>
           <tr><td>Shopify's own cart and price sorting don't know the selected term</td><td>The theme calculates what the buyer sees</td></tr>
           <tr><td>Native B2B price lists: <a href="https://help.shopify.com/en/manual/b2b/getting-started/plan-features" target="_blank" rel="noopener">up to 3 catalog assignments</a>, not per company</td><td>Not needed with our approach</td></tr>
           <tr><td>Showing prices or collections by customer tag</td><td>Works in the theme</td></tr>
@@ -406,29 +583,29 @@
   </section>
 
   <section class="section">
-    <div class="section-head"><span class="section-num">5</span><h2>Effort and quote</h2></div>
+    <div class="section-head"><span class="section-num">6</span><h2>Effort and quote</h2></div>
     <div class="table-wrap">
       <table>
         <colgroup><col><col style="width:9rem"><col style="width:5rem"><col style="width:6rem"></colgroup>
         <thead><tr><th>Item</th><th>Approach</th><th>Hours</th><th>Price</th></tr></thead>
         <tbody>
-          <tr><td>Store setup, theme copied from the global store</td><td>Theme</td><td class="num">4h</td><td class="num">$100</td></tr>
-          <tr><td>1. Quick add with in-card option picker</td><td>Theme</td><td class="num">10h</td><td class="num">$250</td></tr>
-          <tr><td>2. Cart drawer</td><td>Theme</td><td class="num">5h</td><td class="num">$125</td></tr>
-          <tr><td>3. Invoice request page (12h theme + 4h saved details)</td><td>Theme + app</td><td class="num">16h</td><td class="num">$420</td></tr>
-          <tr><td>4. Request email and draft order</td><td>Custom app</td><td class="num">40h</td><td class="num">$1,200</td></tr>
-          <tr><td>5. Blocking checkout</td><td>Settings + theme</td><td class="num">3h</td><td class="num">$75</td></tr>
-          <tr><td>6. Incoterms pricing</td><td>Theme</td><td class="num">20h</td><td class="num">$500</td></tr>
-          <tr><td>Testing, launch and team guide</td><td>All</td><td class="num">16h</td><td class="num">$400</td></tr>
-          <tr class="total"><td><strong>Core ordering flow</strong></td><td></td><td class="num">114h</td><td class="num">$3,070</td></tr>
-          <tr><td>Product page</td><td>Theme</td><td class="num">6h</td><td class="num">$150</td></tr>
-          <tr><td>Home with order window</td><td>Theme</td><td class="num">10h</td><td class="num">$250</td></tr>
-          <tr class="total"><td><strong>Total</strong></td><td></td><td class="num">130h</td><td class="num">$3,470</td></tr>
-          <tr><td>Optional: Excel attachment on the email</td><td>Custom app</td><td class="num">6h</td><td class="num">+$180</td></tr>
+          <tr><td>Store setup, theme copied from the global store</td><td>Theme</td><td class="num">3h</td><td class="num">$90</td></tr>
+          <tr><td>1. Quick add with in-card option picker</td><td>Theme</td><td class="num">8h</td><td class="num">$240</td></tr>
+          <tr><td>2. Cart drawer</td><td>Theme</td><td class="num">4h</td><td class="num">$120</td></tr>
+          <tr><td>3. Invoice request page</td><td>Theme</td><td class="num">8h</td><td class="num">$240</td></tr>
+          <tr><td>4. Request email and draft order</td><td>Custom app</td><td class="num">40h</td><td class="num">$1,400</td></tr>
+          <tr><td>5. Blocking checkout</td><td>Settings + theme</td><td class="num">2h</td><td class="num">$60</td></tr>
+          <tr><td>6. Incoterms pricing</td><td>Theme</td><td class="num">18h</td><td class="num">$540</td></tr>
+          <tr class="total"><td><strong>Core ordering flow</strong></td><td></td><td class="num">83h</td><td class="num">$2,690</td></tr>
+          <tr><td>Product page</td><td>Theme</td><td class="num">4h</td><td class="num">$120</td></tr>
+          <tr><td>Home with order window</td><td>Theme</td><td class="num">8h</td><td class="num">$240</td></tr>
+          <tr class="total"><td><strong>Total</strong></td><td></td><td class="num">95h</td><td class="num">$3,050</td></tr>
+          <tr><td>Optional: save billing and shipping details for the next request</td><td>Custom app</td><td class="num">4h</td><td class="num">+$140</td></tr>
+          <tr><td>Optional: Excel attachment on the email</td><td>Custom app</td><td class="num">6h</td><td class="num">+$210</td></tr>
         </tbody>
       </table>
     </div>
-    <p style="font-size:0.86rem;color:var(--ink-muted);"><strong>Rate basis:</strong> the 101–200h bracket, $25/hr for theme work and $30/hr for custom app work. This is a rough quote; we confirm it once §6 is answered.</p>
+    <p style="font-size:0.86rem;color:var(--ink-muted);"><strong>Rate basis:</strong> the 21–100h bracket, $30/hr for theme work and $35/hr for custom app work. Testing, launch and the team guide are included in the hours above. This is a rough quote; we confirm it once §7 is answered.</p>
 
     <h3>Not included</h3>
     <div class="table-wrap">
@@ -436,10 +613,10 @@
         <colgroup><col><col style="width:16rem"></colgroup>
         <thead><tr><th>Item</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td>Site lock, sign-in and buyer approval</td><td>Covered separately, as you noted</td></tr>
+          <tr><td>Site lock, sign-in and buyer approval</td><td>Covered separately; our recommendation is in §2</td></tr>
           <tr><td>Order history and "Reorder favourites"</td><td>Out of scope</td></tr>
           <tr><td>New visual design</td><td>Stays close to the global store</td></tr>
-          <tr><td>Minimum order or packing rules</td><td>See §6</td></tr>
+          <tr><td>Minimum order or packing rules</td><td>See §7</td></tr>
           <tr><td>Product import and price entry</td><td>Client; import can be quoted</td></tr>
           <tr><td>Broadcast licence for the new store (licences are per store)</td><td>Client buys it</td></tr>
           <tr><td>Shopify plan, email service and app hosting fees</td><td>Billed by the provider; confirmed before build</td></tr>
@@ -449,7 +626,7 @@
   </section>
 
   <section class="section">
-    <div class="section-head"><span class="section-num">6</span><h2>Questions for the client</h2></div>
+    <div class="section-head"><span class="section-num">7</span><h2>Questions for the client</h2></div>
     <div class="table-wrap">
       <table>
         <colgroup><col style="width:2.6rem"><col><col></colgroup>
@@ -460,10 +637,11 @@
           <tr><td class="num">3</td><td>Should minimum order or pack quantities be enforced? The product page wireframe mentions them.</td><td>Not in the quote.</td></tr>
           <tr><td class="num">4</td><td>Is "the current D2C site" global.margesherwood.com?</td><td>margesherwood.com is on another platform, so its design couldn't be copied across.</td></tr>
           <tr><td class="num">5</td><td>After the order window closes, can buyers still browse?</td><td>We assume yes, with add buttons removed.</td></tr>
-          <tr><td class="num">6</td><td>Who builds sign-in and buyer approval, and when?</td><td>The app should only accept requests from approved buyers, and pre-fill needs sign-in.</td></tr>
+          <tr><td class="num">6</td><td>Should we set up sign-in and approval as in §2, and by when?</td><td>The app only accepts requests from approved buyers, so it is needed before launch.</td></tr>
           <tr><td class="num">7</td><td>Which addresses receive requests, and who can edit the domain's DNS?</td><td>Needed to send email from the brand's domain.</td></tr>
           <tr><td class="num">8</td><td>Can you share the order confirmation spreadsheet used today?</td><td>Sets the email and Excel layout.</td></tr>
           <tr><td class="num">9</td><td>Should tax be left off these orders (export sales)?</td><td>Shopify can add tax to a draft order by default settings.</td></tr>
+          <tr><td class="num">10</td><td>Will your team add new buyers, or do they need to apply online? How many buyers are there today?</td><td>Decides whether a sign-up form is needed, and whether buyers are added by hand or imported.</td></tr>
         </tbody>
       </table>
     </div>
